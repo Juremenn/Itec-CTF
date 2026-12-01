@@ -5,24 +5,19 @@
 @section('content')
 <div style="display: flex; flex-direction: column; gap: 1.75rem;">
 
-    <!-- Scoreboard Header & Mode Switcher -->
+    <!-- Scoreboard Header -->
     <div style="display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 1.25rem; border-bottom: 1px solid var(--border-hairline); padding-bottom: 1.25rem;">
         <div>
-            <h1 style="font-size: 1.6rem; font-weight: 700; color: #f8fafc; margin: 0; letter-spacing: -0.02em;">
+            <h1 style="font-size: 1.6rem; font-weight: 700; color: #f8fafc; margin: 0 0 0.25rem 0; letter-spacing: -0.02em;">
                 Papan Skor
             </h1>
+            <div style="font-size: 0.825rem; color: #94a3b8;">
+                {{ $activeMode === 'competition' ? 'Peringkat resmi turnamen aktif' : 'Peringkat akumulatif sesi latihan' }}
+            </div>
         </div>
 
-        <!-- Mode Segmented Switcher -->
-        <div class="segmented-filter-track">
-            <a href="{{ route('scoreboard', ['tab' => 'competition']) }}" class="segmented-filter-btn {{ $tab === 'competition' ? 'active mode-competition' : '' }}">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="7"></circle><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline></svg>
-                Mode Turnamen
-            </a>
-            <a href="{{ route('scoreboard', ['tab' => 'practice']) }}" class="segmented-filter-btn {{ $tab === 'practice' ? 'active mode-practice' : '' }}">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
-                Mode Latihan
-            </a>
+        <div style="font-size: 0.775rem; font-family: 'JetBrains Mono', monospace; color: #64748b;">
+            {{ count($tab === 'competition' ? $competitionUsers : $practiceUsers) }} peserta terdaftar
         </div>
     </div>
 
@@ -30,19 +25,56 @@
         $currentList = ($tab === 'competition') ? $competitionUsers : $practiceUsers;
         $hasRealData = $chartData['hasRealData'] ?? false;
         $datasets = $chartData['datasets'] ?? [];
+        $topThree = $currentList->take(3);
     @endphp
 
+    @if($topThree->isNotEmpty())
+    <!-- Top 3 Podium Summary -->
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem;">
+        @foreach($topThree as $pIdx => $leader)
+        @php
+            $pRank = $pIdx + 1;
+            $pAccent = match($pRank) {
+                1 => '#f59e0b',
+                2 => '#cbd5e1',
+                default => '#d97706',
+            };
+            $pBorder = $pRank === 1 ? 'rgba(245, 158, 11, 0.35)' : '#1c2230';
+        @endphp
+        <div style="background: #11141c; border: 1px solid {{ $pBorder }}; border-radius: 10px; padding: 1.15rem 1.25rem; display: flex; justify-content: space-between; align-items: center; gap: 1rem;">
+            <div style="min-width: 0;">
+                <div style="font-size: 0.725rem; font-family: 'JetBrains Mono', monospace; font-weight: 700; color: {{ $pAccent }}; margin-bottom: 0.25rem;">
+                    RANK #{{ $pRank }}
+                </div>
+                <div style="font-size: 0.95rem; font-weight: 700; color: #f8fafc; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
+                    {{ $leader->name }}
+                </div>
+                <div style="font-size: 0.75rem; color: #64748b; font-family: 'JetBrains Mono', monospace;">
+                    {{ '@' . $leader->username }} &middot; {{ $leader->solved_count ?? 0 }} lab
+                </div>
+            </div>
+            <div style="text-align: right; flex-shrink: 0;">
+                <div style="font-size: 1.15rem; font-weight: 800; color: {{ $pAccent }}; font-family: 'JetBrains Mono', monospace;">
+                    {{ number_format($leader->total_points ?? 0) }}
+                </div>
+                <div style="font-size: 0.7rem; color: #64748b; font-weight: 600;">PTS</div>
+            </div>
+        </div>
+        @endforeach
+    </div>
+    @endif
+
     <!-- Professional CTF Score Timeline Card (Smooth Spline Interpolation & Ring Node Milestones) -->
-    <div style="background: #11141c; border: 1px solid #1c2230; border-radius: 12px; padding: 1.5rem 1.75rem; display: flex; flex-direction: column; gap: 1.25rem;">
+    <div style="background: #11141c; border: 1px solid #1c2230; border-radius: 12px; padding: 1.5rem 1.75rem; display: flex; flex-direction: column; gap: 1.15rem;">
         
         <!-- Timeline Header Strip -->
         <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem;">
-            <div style="display: flex; align-items: center; gap: 0.75rem;">
+            <div style="display: flex; align-items: baseline; gap: 0.75rem;">
                 <h2 style="font-size: 1.05rem; font-weight: 700; color: #f8fafc; margin: 0; letter-spacing: -0.01em;">
-                    {{ $tab === 'competition' ? 'Timeline Poin Turnamen' : 'Timeline Poin Latihan' }}
+                    Progres Poin Peserta
                 </h2>
-                <span style="font-size: 0.725rem; font-family: 'JetBrains Mono', monospace; color: #34d399; font-weight: 600; letter-spacing: 0.04em;">
-                    LIVE SYNC
+                <span style="font-size: 0.75rem; font-family: 'JetBrains Mono', monospace; color: #64748b;">
+                    Auto-refresh 25s
                 </span>
             </div>
 
@@ -60,13 +92,13 @@
             </div>
         </div>
 
-        <!-- Elegant Minimalist Cadets Legend Strip (No bulky AI-slop buttons) -->
-        <div id="chartLegendChips" style="display: flex; align-items: center; gap: 0.75rem 1.5rem; flex-wrap: wrap; {{ $hasRealData ? '' : 'display: none;' }}; padding-bottom: 0.15rem;">
+        <!-- Minimalist Legend Strip (Only displays active filter slice to avoid wrapping clutter) -->
+        <div id="chartLegendChips" style="display: flex; align-items: center; gap: 0.65rem 1.35rem; flex-wrap: wrap; {{ $hasRealData ? '' : 'display: none;' }}; padding-bottom: 0.15rem;">
             @foreach($datasets as $idx => $ds)
             @php $isInitialVisible = $idx < 5; @endphp
-            <div class="ctf-cadet-legend-item {{ $isInitialVisible ? '' : 'dimmed' }}" 
+            <div class="ctf-cadet-legend-item" 
                  data-dataset-index="{{ $idx }}" 
-                 style="display: inline-flex; align-items: center; gap: 0.5rem; cursor: pointer; user-select: none; transition: all 0.15s ease;">
+                 style="display: {{ $isInitialVisible ? 'inline-flex' : 'none' }}; align-items: center; gap: 0.5rem; cursor: pointer; user-select: none; transition: opacity 0.15s ease;">
                 <span style="width: 14px; height: 3px; border-radius: 2px; background: {{ $ds['borderColor'] }}; flex-shrink: 0;"></span>
                 <span style="font-size: 0.8rem; font-weight: 600; color: #f8fafc;">#{{ $ds['rank'] ?? ($idx + 1) }} {{ $ds['label'] }}</span>
                 <span style="font-family: 'JetBrains Mono', monospace; color: #64748b; font-size: 0.725rem;">{{ $ds['totalPoints'] ?? 0 }} PTS</span>
@@ -89,29 +121,18 @@
                 </div>
             </div>
         </div>
-
-        <!-- Quiet Operational Note -->
-        <div style="display: flex; justify-content: flex-end; align-items: center; font-size: 0.75rem; color: #64748b; border-top: 1px solid rgba(255, 255, 255, 0.04); padding-top: 0.75rem;">
-            <span style="font-family: 'JetBrains Mono', monospace;">Auto-refresh 25s</span>
-        </div>
     </div>
 
-    <!-- Active Tab Strip -->
-    <div style="background: #11141c; border: 1px solid #1c2230; border-radius: 6px; padding: 0.85rem 1.25rem; font-size: 0.825rem; color: #94a3b8; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem;">
-        <div style="font-weight: 500; color: #cbd5e1;">
-            @if($tab === 'competition')
-                <span>Klasemen Resmi Turnamen</span>
-            @else
-                <span>Klasemen Akumulatif Modul Latihan</span>
-            @endif
+    <!-- Unified Leaderboard Card (Header + Table) -->
+    <div class="table-responsive" style="background: #11141c; border: 1px solid #1c2230; border-radius: 10px; overflow-x: auto; -webkit-overflow-scrolling: touch;">
+        <div style="padding: 1rem 1.25rem; border-bottom: 1px solid #1c2230; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem;">
+            <div style="font-size: 0.925rem; font-weight: 700; color: #f8fafc;">
+                Klasemen Peserta
+            </div>
+            <div id="registeredCountNotice" style="font-size: 0.775rem; font-family: 'JetBrains Mono', monospace; color: #64748b;">
+                {{ count($currentList) }} peserta
+            </div>
         </div>
-        <div id="registeredCountNotice" style="font-size: 0.775rem; font-family: 'JetBrains Mono', monospace; color: #64748b;">
-            {{ count($currentList) }} peserta terdaftar
-        </div>
-    </div>
-
-    <!-- Leaderboard Table (High-Density SecOps Style) -->
-    <div class="table-responsive" style="background: #11141c; border: 1px solid #1c2230; border-radius: 8px; overflow-x: auto; -webkit-overflow-scrolling: touch;">
         <table style="width: 100%; min-width: 600px; border-collapse: collapse; text-align: left; font-size: 0.875rem;">
             <thead>
                 <tr style="background: #0d1017; border-bottom: 1px solid #1c2230; color: #64748b; font-size: 0.725rem; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.05em; white-space: nowrap;">
@@ -147,7 +168,7 @@
                                 {{ $u->name }}
                             </span>
                             @if($isCurrentUser)
-                                <span style="font-size: 0.65rem; font-weight: 600; background: #1c2336; color: var(--accent-orange); padding: 0.1rem 0.45rem; border-radius: 4px; border: 1px solid #2d374d;">Anda</span>
+                                <span style="font-size: 0.75rem; font-weight: 600; color: var(--accent-orange);">(Anda)</span>
                             @endif
                         </div>
                         <div style="font-size: 0.75rem; color: #64748b; margin-top: 0.15rem; font-family: 'JetBrains Mono', monospace;">
@@ -242,7 +263,8 @@ document.addEventListener('DOMContentLoaded', function () {
                 maintainAspectRatio: false,
                 elements: {
                     line: {
-                        tension: 0.35,
+                        tension: 0.25,
+                        cubicInterpolationMode: 'monotone',
                         stepped: false
                     },
                     point: {
@@ -333,6 +355,10 @@ document.addEventListener('DOMContentLoaded', function () {
 
         setupChipToggles();
         setupViewFilters();
+        chartInstance.data.datasets.forEach((ds, idx) => {
+            chartInstance.setDatasetVisibility(idx, idx < 5);
+        });
+        chartInstance.update();
     }
 
     function setupChipToggles() {
@@ -372,8 +398,8 @@ document.addEventListener('DOMContentLoaded', function () {
                     
                     const chip = document.querySelector(`.ctf-cadet-legend-item[data-dataset-index="${idx}"]`);
                     if (chip) {
-                        if (shouldShow) chip.classList.remove('dimmed');
-                        else chip.classList.add('dimmed');
+                        chip.style.display = shouldShow ? 'inline-flex' : 'none';
+                        chip.classList.remove('dimmed');
                     }
                 });
                 chartInstance.update();
@@ -418,7 +444,7 @@ document.addEventListener('DOMContentLoaded', function () {
     function renderTable(users) {
         const tbody = document.getElementById('leaderboardTbody');
         const countNotice = document.getElementById('registeredCountNotice');
-        if (countNotice) countNotice.textContent = `${users.length} peserta terdaftar`;
+        if (countNotice) countNotice.textContent = `${users.length} peserta`;
 
         if (!users || users.length === 0) {
             tbody.innerHTML = `

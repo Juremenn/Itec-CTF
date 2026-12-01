@@ -88,8 +88,8 @@
                 </a>
                 @else
                 <div style="display: flex; align-items: center; gap: 0.55rem; color: #f59e0b;">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
-                        <path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/>
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
                     </svg>
                     <span style="font-size: 0.875rem; font-weight: 700; color: #f8fafc;">
                         Status Partisipasi
@@ -133,7 +133,30 @@
                 </div>
             </div>
 
-            <!-- Card 3: Cadet Account Meta -->
+            <!-- Card 3: Category Progress Breakdown -->
+            <div style="background: #11141c; border: 1px solid #1c2230; border-radius: 10px; padding: 1.15rem 1.25rem;">
+                <div style="font-size: 0.75rem; color: #64748b; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 0.9rem;">
+                    Progres per Kategori
+                </div>
+                <div style="display: flex; flex-direction: column; gap: 0.85rem;">
+                    @foreach($categories as $catKey => $cat)
+                    @php
+                        $catPct = $cat['total'] > 0 ? round(($cat['solved'] / $cat['total']) * 100) : 0;
+                    @endphp
+                    <div>
+                        <div style="display: flex; justify-content: space-between; font-size: 0.8rem; margin-bottom: 0.35rem;">
+                            <span style="color: #cbd5e1; font-weight: 500;">{{ $cat['name'] }}</span>
+                            <span style="color: #94a3b8; font-family: 'JetBrains Mono', monospace; font-size: 0.75rem;">{{ $cat['solved'] }}/{{ $cat['total'] }}</span>
+                        </div>
+                        <div style="height: 5px; background: #1c2230; border-radius: 9999px; overflow: hidden;">
+                            <div style="height: 100%; width: {{ $catPct }}%; background: {{ $catPct === 100 ? '#22c55e' : '#60a5fa' }}; border-radius: 9999px; transition: width 0.3s ease;"></div>
+                        </div>
+                    </div>
+                    @endforeach
+                </div>
+            </div>
+
+            <!-- Card 4: Cadet Account Meta -->
             <div style="background: #11141c; border: 1px solid #1c2230; border-radius: 10px; padding: 1.15rem 1.25rem;">
                 <div style="font-size: 0.75rem; color: #64748b; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 0.75rem;">
                     Identitas Peserta
@@ -242,11 +265,17 @@
                 </div>
 
                 <div style="display: flex; flex-direction: column; gap: 0.65rem;">
-                    @php $isLocked = ($competitionStatus !== 'active'); @endphp
-                    @foreach($challenges->take(5) as $ch)
+                    @php
+                        $isLocked = ($competitionStatus !== 'active');
+                        $otherChallenges = $challenges->where('id', '!=', $nextChallenge?->id)->take(4);
+                        $catNames = ['web' => 'Eksploitasi Web', 'crypto' => 'Kriptografi', 'recon' => 'Reconnaissance', 'general' => 'Umum'];
+                    @endphp
+                    @foreach($otherChallenges as $ch)
                     @php 
                         $solved = in_array($ch->id, $solvedChallengeIds); 
                         $isAdmin = Auth::check() && Auth::user()->isAdmin();
+                        $catLabel = $catNames[strtolower($ch->category)] ?? ucfirst($ch->category);
+                        $diffText = ucfirst(strtolower($ch->difficulty));
                     @endphp
                     @if($isLocked && !$isAdmin)
                     <div class="dash-challenge-card is-locked" style="background: #11141c; border: 1px solid #1c2230; border-radius: 8px; padding: 0.85rem 1.15rem; display: flex; justify-content: space-between; align-items: center; opacity: 0.6;">
@@ -266,7 +295,7 @@
                                     {{ $ch->title }}
                                 </div>
                                 <div style="font-size: 0.75rem; color: #64748b; margin-top: 0.15rem;">
-                                    by ITEC
+                                    {{ $catLabel }} &middot; {{ $diffText }}
                                 </div>
                             </div>
                         </div>
