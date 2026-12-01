@@ -544,7 +544,7 @@
         .footer-sub-inner {
             max-width: 1400px;
             margin: 0 auto;
-            padding: 1.5rem 1.75rem;
+            padding: 1.5rem 1.75rem 2.25rem 1.75rem;
             display: flex;
             align-items: center;
             justify-content: space-between;
@@ -1035,8 +1035,8 @@
             </div>
             @else
             <div style="display: flex; align-items: center; gap: 0.75rem;">
-                <a href="{{ route('login') }}" class="btn-subtle" style="text-decoration: none; padding: 0.45rem 0.95rem; border: 1px solid var(--border-hairline); border-radius: 6px; font-size: 0.85rem; font-weight: 500; color: var(--text-primary);">Log In</a>
-                <a href="{{ route('register') }}" class="btn-orange" style="text-decoration: none; padding: 0.45rem 1.15rem; border-radius: 9999px; font-size: 0.85rem; font-weight: 600;">Sign Up</a>
+                <a href="{{ route('login') }}" class="btn-subtle" style="text-decoration: none; padding: 0.45rem 0.95rem; border: 1px solid var(--border-hairline); border-radius: 10px; font-size: 0.85rem; font-weight: 500; color: var(--text-primary);">Log In</a>
+                <a href="{{ route('register') }}" class="btn-orange" style="text-decoration: none; padding: 0.45rem 1.15rem; border-radius: 10px; font-size: 0.85rem; font-weight: 600;">Sign Up</a>
             </div>
             @endauth
         </div>
@@ -1107,10 +1107,10 @@
             Papan Skor
         </a>
         <div style="display: flex; flex-direction: column; gap: 0.5rem; margin-top: 0.75rem;">
-            <a href="{{ route('login') }}" class="btn-subtle" style="justify-content: center; padding: 0.65rem 1rem; border: 1px solid var(--border-hairline); border-radius: 6px; text-decoration: none; font-size: 0.85rem; font-weight: 500; color: var(--text-primary); text-align: center;">
+            <a href="{{ route('login') }}" class="btn-subtle" style="justify-content: center; padding: 0.65rem 1rem; border: 1px solid var(--border-hairline); border-radius: 10px; text-decoration: none; font-size: 0.85rem; font-weight: 500; color: var(--text-primary); text-align: center;">
                 Log In
             </a>
-            <a href="{{ route('register') }}" class="btn-orange" style="justify-content: center; padding: 0.65rem 1rem; border-radius: 9999px; text-decoration: none; font-size: 0.85rem; font-weight: 600; text-align: center;">
+            <a href="{{ route('register') }}" class="btn-orange" style="justify-content: center; padding: 0.65rem 1rem; border-radius: 10px; text-decoration: none; font-size: 0.85rem; font-weight: 600; text-align: center;">
                 Sign Up
             </a>
         </div>
@@ -1235,11 +1235,11 @@
         <div class="footer-sub-bar">
             <div class="footer-sub-inner">
                 <div>
-                    &copy; {{ date('Y') }} <strong>ITEC Organization</strong> &bull; <a href="https://smkmetland.net" target="_blank" rel="noopener noreferrer" style="color: var(--text-muted); text-decoration: underline; text-underline-offset: 2px;">SMK Metland Cileungsi</a> &bull; ITEC CyberLab Security Academy. All rights reserved.
+                    &copy; {{ date('Y') }} <strong>ITEC CyberLab Security Academy</strong> &bull; <a href="https://smkmetland.net" target="_blank" rel="noopener noreferrer" style="color: var(--text-muted); text-decoration: underline; text-underline-offset: 2px;">SMK Metland Cileungsi</a>. All rights reserved.
                 </div>
                 <div class="footer-legal-links">
-                    <a href="{{ route('scoreboard') }}" class="footer-legal-link">Privacy Policy</a>
-                    <a href="{{ route('scoreboard') }}" class="footer-legal-link">Terms of Service</a>
+                    <a href="{{ route('legal.privacy') }}" class="footer-legal-link">Privacy Policy</a>
+                    <a href="{{ route('legal.terms') }}" class="footer-legal-link">Terms of Service</a>
                 </div>
             </div>
         </div>

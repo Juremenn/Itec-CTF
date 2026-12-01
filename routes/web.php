@@ -29,6 +29,10 @@ Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 Route::get('/scoreboard', [ScoreboardController::class, 'index'])->name('scoreboard');
 Route::get('/scoreboard/live-data', [ScoreboardController::class, 'liveData'])->name('scoreboard.live_data');
 
+// Public Legal Pages
+Route::view('/privacy-policy', 'legal.privacy')->name('legal.privacy');
+Route::view('/terms-of-service', 'legal.terms')->name('legal.terms');
+
 // Challenge Request Portal (Direct Form Submission & Reviewer Email Contact)
 Route::get('/request-challenge', [ChallengeRequestController::class, 'index'])->name('challenge_requests.index');
 Route::post('/request-challenge', [ChallengeRequestController::class, 'store'])->name('challenge_requests.store');

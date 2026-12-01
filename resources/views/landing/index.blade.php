@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Get Started &bull; Cybersecurity Academy')
+@section('title', 'Get Started • ITEC CyberLab')
 
 @push('styles')
 <style>
@@ -10,70 +10,6 @@
         flex-direction: column;
         gap: 3.5rem;
         padding-bottom: 2rem;
-    }
-
-    /* Top Announcement Banner (CyLab Benchmark) */
-    .cylab-welcome-banner {
-        background: #003e75;
-        border: none;
-        border-radius: 14px;
-        padding: 1.65rem 2rem;
-        position: relative;
-        text-align: center;
-        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
-        margin: 0 auto;
-        max-width: 960px;
-        width: 100%;
-        box-sizing: border-box;
-        transition: opacity 0.25s ease, transform 0.25s ease;
-    }
-
-    .cylab-banner-close {
-        position: absolute;
-        top: 1rem;
-        right: 1rem;
-        background: transparent;
-        border: none;
-        color: #93c5fd;
-        width: 32px;
-        height: 32px;
-        border-radius: 6px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        cursor: pointer;
-        opacity: 0.75;
-        transition: opacity 0.15s ease, background-color 0.15s ease;
-    }
-    .cylab-banner-close:hover {
-        opacity: 1;
-        background: rgba(255, 255, 255, 0.08);
-        color: #ffffff;
-    }
-
-    .cylab-banner-eyebrow {
-        font-size: 0.725rem;
-        font-weight: 700;
-        letter-spacing: 0.18em;
-        text-transform: uppercase;
-        color: #60a5fa;
-        margin-bottom: 0.5rem;
-    }
-
-    .cylab-banner-title {
-        font-size: 1.75rem;
-        font-weight: 800;
-        color: #ffffff;
-        margin: 0 0 0.5rem 0;
-        letter-spacing: -0.025em;
-        line-height: 1.25;
-    }
-
-    .cylab-banner-subtitle {
-        font-size: 0.925rem;
-        color: #bfdbfe;
-        margin: 0;
-        line-height: 1.5;
     }
 
     /* Constellation Hero Canvas Container */
@@ -198,9 +134,9 @@
         background-color: var(--accent-orange);
         color: #ffffff;
         font-weight: 600;
-        font-size: 0.95rem;
-        padding: 0.75rem 1.75rem;
-        border-radius: 9999px;
+        font-size: 0.925rem;
+        padding: 0.75rem 1.65rem;
+        border-radius: 10px;
         text-decoration: none;
         display: inline-flex;
         align-items: center;
@@ -218,9 +154,9 @@
         background-color: var(--surface-secondary);
         color: var(--text-primary);
         font-weight: 600;
-        font-size: 0.95rem;
-        padding: 0.75rem 1.6rem;
-        border-radius: 9999px;
+        font-size: 0.925rem;
+        padding: 0.75rem 1.5rem;
+        border-radius: 10px;
         text-decoration: none;
         display: inline-flex;
         align-items: center;
@@ -231,6 +167,26 @@
     .btn-pill-slate:hover {
         background-color: var(--surface-elevated);
         border-color: var(--text-secondary);
+    }
+
+    .btn-hero-ghost {
+        background-color: transparent;
+        color: var(--text-secondary);
+        font-weight: 600;
+        font-size: 0.925rem;
+        padding: 0.75rem 1.35rem;
+        border-radius: 10px;
+        border: 1px solid var(--border-hairline);
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+        transition: all 0.15s ease;
+    }
+    .btn-hero-ghost:hover {
+        color: var(--text-primary);
+        border-color: var(--border-input);
+        background-color: rgba(255, 255, 255, 0.03);
     }
 
     body {
@@ -390,66 +346,45 @@
 @section('content')
 <div class="landing-wrapper">
 
-    <!-- CyLab Standard Welcome Announcement Banner (Dismissible) -->
-    <section class="cylab-welcome-banner" id="welcomeAnnouncementBanner">
-        <button type="button" class="cylab-banner-close" onclick="dismissWelcomeBanner()" aria-label="Tutup pesan selamat datang">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <line x1="18" y1="6" x2="6" y2="18"></line>
-                <line x1="6" y1="6" x2="18" y2="18"></line>
-            </svg>
-        </button>
-        <div class="cylab-banner-eyebrow">SELAMAT DATANG</div>
-        <h2 class="cylab-banner-title">ITEC CyberLab Security Academy</h2>
-        <p class="cylab-banner-subtitle">
-            Wajah baru, materi terstruktur, dan komunitas pembelajar. Selesaikan tantangan keamanan siber berbasis praktik nyata.
-        </p>
-    </section>
-
-    <!-- Constellation Hero Canvas with Animated Light Pulses (CyLab Get-Started Benchmark) -->
+    <!-- Constellation Hero Canvas with Animated Light Pulses -->
     <section class="constellation-hero" id="constellationHero" aria-label="Gerbang Pembelajaran Keamanan Siber">
         
         <!-- Interactive HTML5 Canvas for Animated Undulating Wireframe & Traveling Photons -->
         <canvas id="constellationCanvas" class="constellation-canvas" aria-hidden="true"></canvas>
 
-        <!-- Constellation Domain Nodes (Clickable Anchors Synchronized with Undulating Canvas) -->
-        <a href="#pathways" class="constellation-node" id="node-0" title="Jelajahi General Skills">
-            <span class="node-label">GENERAL SKILLS</span>
+        <!-- 6 Constellation Domain Nodes (Synchronized with 6 Curriculum Domains) -->
+        <a href="#pathways" class="constellation-node" id="node-0" title="Jelajahi Keahlian Umum">
+            <span class="node-label">KEAHLIAN UMUM</span>
         </a>
         <a href="#pathways" class="constellation-node" id="node-1" title="Jelajahi Kriptografi">
-            <span class="node-label">CRYPTOGRAPHY</span>
+            <span class="node-label">KRIPTOGRAFI</span>
         </a>
-        <a href="#pathways" class="constellation-node" id="node-2" title="Jelajahi Web Exploitation">
-            <span class="node-label">WEB EXPLOITATION</span>
+        <a href="#pathways" class="constellation-node" id="node-2" title="Jelajahi Eksploitasi Web">
+            <span class="node-label">EKSPLOITASI WEB</span>
         </a>
-        <a href="#pathways" class="constellation-node" id="node-3" title="Jelajahi Forensics">
-            <span class="node-label">FORENSICS</span>
+        <a href="#pathways" class="constellation-node" id="node-3" title="Jelajahi Forensik Digital">
+            <span class="node-label">FORENSIK DIGITAL</span>
         </a>
-        <a href="#pathways" class="constellation-node" id="node-4" title="Jelajahi Binary Exploitation">
-            <span class="node-label">BINARY EXPLOITATION</span>
+        <a href="#pathways" class="constellation-node" id="node-4" title="Jelajahi Binary &amp; Reverse">
+            <span class="node-label">BINARY &amp; REVERSE</span>
         </a>
-        <a href="#pathways" class="constellation-node" id="node-5" title="Jelajahi Reverse Engineering">
-            <span class="node-label">REVERSE ENGINEERING</span>
-        </a>
-        <a href="#pathways" class="constellation-node" id="node-6" title="Jelajahi Reconnaissance">
-            <span class="node-label">RECONNAISSANCE</span>
-        </a>
-        <a href="#pathways" class="constellation-node" id="node-7" title="Jelajahi AI & Security Defense">
-            <span class="node-label">AI &amp; DEFENSE</span>
+        <a href="#pathways" class="constellation-node" id="node-5" title="Jelajahi Pengintaian &amp; OSINT">
+            <span class="node-label">PENGINTAIAN &amp; OSINT</span>
         </a>
 
         <!-- Central Glowing Beacon Marker -->
         <div class="central-beacon" id="centralBeacon">
-            <span class="beacon-text">START HERE</span>
+            <span class="beacon-text">MULAI DI SINI</span>
         </div>
 
         <!-- Hero Headline & Action Cluster -->
         <div class="hero-content-box">
             <h1 class="hero-headline">
-                Cybersecurity,<br>
-                learned by doing
+                Keamanan Siber,<br>
+                Dipelajari Lewat Praktik
             </h1>
             <p class="hero-subtext">
-                No experience needed. Learn at your own pace, with your class, or in a live event. Always free.
+                Tanpa perlu pengalaman sebelumnya. Belajar sesuai ritmemu, bersama kelas, atau dalam kompetisi langsung. Gratis selamanya.
             </p>
             <div class="hero-actions-cluster">
                 <a href="{{ route('register') }}" class="btn-pill-orange">
@@ -461,7 +396,7 @@
                 <a href="{{ route('login') }}" class="btn-pill-slate">
                     Masuk ke Platform
                 </a>
-                <a href="{{ route('scoreboard') }}" class="btn-subtle" style="font-size: 0.9rem; color: var(--text-muted); text-decoration: none;">
+                <a href="{{ route('scoreboard') }}" class="btn-hero-ghost">
                     Papan Skor Live
                 </a>
             </div>
@@ -496,16 +431,46 @@
 
         <div class="category-grid">
             @foreach($categories as $key => $cat)
+            @php $isComingSoon = ($cat['count'] ?? 0) === 0; @endphp
+            @if($isComingSoon)
+            <div class="category-card" style="opacity: 0.65; cursor: default; pointer-events: none;">
+            @else
             <a href="{{ route('login') }}" class="category-card">
-                <div style="display: flex; align-items: center; justify-content: space-between;">
-                    <h3 class="category-name">{{ $cat['name'] }}</h3>
-                    <span style="font-size: 0.8rem; font-weight: 700; color: var(--accent-orange);">{{ $cat['points'] }} Poin</span>
+            @endif
+                <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 0.75rem;">
+                    <div style="display: flex; align-items: center; gap: 0.7rem;">
+                        <div style="width: 34px; height: 34px; border-radius: 8px; background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.08); display: flex; align-items: center; justify-content: center; color: {{ $isComingSoon ? '#64748b' : 'var(--accent-orange)' }}; flex-shrink: 0;">
+                            @if($key === 'web')
+                                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+                            @elseif($key === 'crypto')
+                                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"></path></svg>
+                            @elseif($key === 'recon')
+                                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                            @elseif($key === 'general')
+                                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"></polyline><line x1="12" y1="19" x2="20" y2="19"></line></svg>
+                            @elseif($key === 'binary')
+                                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"></rect><rect x="9" y="9" width="6" height="6"></rect><line x1="9" y1="1" x2="9" y2="4"></line><line x1="15" y1="1" x2="15" y2="4"></line><line x1="9" y1="20" x2="9" y2="23"></line><line x1="15" y1="20" x2="15" y2="23"></line><line x1="20" y1="9" x2="23" y2="9"></line><line x1="20" y1="14" x2="23" y2="14"></line><line x1="1" y1="9" x2="4" y2="9"></line><line x1="1" y1="14" x2="4" y2="14"></line></svg>
+                            @else
+                                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><circle cx="11.5" cy="14.5" r="2.5"></circle><line x1="13.5" y1="16.5" x2="15.5" y2="18.5"></line></svg>
+                            @endif
+                        </div>
+                        <h3 class="category-name">{{ $cat['name'] }}</h3>
+                    </div>
+                    <span style="font-size: 0.8rem; font-weight: 700; color: {{ $isComingSoon ? '#64748b' : 'var(--accent-orange)' }}; white-space: nowrap;">{{ $cat['points'] }} Poin</span>
                 </div>
                 <div style="display: flex; align-items: center; justify-content: space-between; font-size: 0.8rem; color: var(--text-muted);">
                     <span>{{ $cat['count'] }} Tantangan</span>
-                    <span style="color: var(--text-secondary); font-weight: 500;">Buka Modul &rarr;</span>
+                    @if($isComingSoon)
+                        <span style="color: #64748b; font-weight: 500;">Segera Hadir</span>
+                    @else
+                        <span style="color: var(--text-secondary); font-weight: 500;">Buka Modul &rarr;</span>
+                    @endif
                 </div>
+            @if($isComingSoon)
+            </div>
+            @else
             </a>
+            @endif
             @endforeach
         </div>
     </section>
@@ -518,33 +483,6 @@
 
 @push('scripts')
 <script>
-    // Dismissible Welcome Banner with LocalStorage Persistence
-    function dismissWelcomeBanner() {
-        var banner = document.getElementById('welcomeAnnouncementBanner');
-        if (banner) {
-            banner.style.opacity = '0';
-            banner.style.transform = 'translateY(-8px)';
-            setTimeout(function() {
-                banner.style.display = 'none';
-            }, 250);
-            try {
-                localStorage.setItem('hide_cylab_welcome_banner', '1');
-            } catch(e) {}
-        }
-    }
-
-    // Check if user previously dismissed banner
-    (function() {
-        try {
-            if (localStorage.getItem('hide_cylab_welcome_banner') === '1') {
-                var banner = document.getElementById('welcomeAnnouncementBanner');
-                if (banner) {
-                    banner.style.display = 'none';
-                }
-            }
-        } catch(e) {}
-    })();
-
     // Interactive Constellation Canvas with Undulating Net & Traveling Photons (CyLab Signature Move)
     (function() {
         var canvas = document.getElementById('constellationCanvas');
@@ -557,62 +495,50 @@
         var height = 0;
         var dpr = window.devicePixelRatio || 1;
 
-        // Node definitions with base normalized coordinates [0..1]
-        // Framing layout matching CyLab benchmark with comfortable edge margins
+        // 6-node constellation synchronized with the 6 curriculum domains
         var nodes = [
-            // 0: GENERAL SKILLS (Top Center)
+            // 0: KEAHLIAN UMUM (Top Center)
             { id: 0, baseX: 0.50, baseY: 0.08, labelAlign: 'center', labelDx: 0, labelDy: -16,
               ampX: 14, ampY: 10, freqX: 0.0009, freqY: 0.0012, phaseX: 0.2, phaseY: 1.1 },
-            // 1: CRYPTOGRAPHY (Top Right)
-            { id: 1, baseX: 0.73, baseY: 0.20, labelAlign: 'left', labelDx: 14, labelDy: -4,
+            // 1: KRIPTOGRAFI (Top Right)
+            { id: 1, baseX: 0.78, baseY: 0.24, labelAlign: 'left', labelDx: 14, labelDy: -4,
               ampX: 16, ampY: 14, freqX: 0.0011, freqY: 0.0008, phaseX: 1.5, phaseY: 0.7 },
-            // 2: WEB EXPLOITATION (Mid Right)
-            { id: 2, baseX: 0.85, baseY: 0.50, labelAlign: 'left', labelDx: 14, labelDy: 0,
-              ampX: 12, ampY: 18, freqX: 0.0008, freqY: 0.0010, phaseX: 2.3, phaseY: 2.8 },
-            // 3: FORENSICS (Bottom Right)
-            { id: 3, baseX: 0.74, baseY: 0.82, labelAlign: 'left', labelDx: 14, labelDy: 8,
-              ampX: 15, ampY: 12, freqX: 0.0012, freqY: 0.0009, phaseX: 3.1, phaseY: 1.9 },
-            // 4: BINARY EXPLOITATION (Bottom Center)
-            { id: 4, baseX: 0.50, baseY: 0.93, labelAlign: 'center', labelDx: 0, labelDy: 16,
+            // 2: EKSPLOITASI WEB (Bottom Right)
+            { id: 2, baseX: 0.80, baseY: 0.76, labelAlign: 'left', labelDx: 14, labelDy: 6,
+              ampX: 12, ampY: 16, freqX: 0.0008, freqY: 0.0010, phaseX: 2.3, phaseY: 2.8 },
+            // 3: FORENSIK DIGITAL (Bottom Center)
+            { id: 3, baseX: 0.50, baseY: 0.92, labelAlign: 'center', labelDx: 0, labelDy: 16,
               ampX: 14, ampY: 10, freqX: 0.0007, freqY: 0.0011, phaseX: 0.8, phaseY: 3.4 },
-            // 5: REVERSE ENGINEERING (Bottom Left)
-            { id: 5, baseX: 0.26, baseY: 0.82, labelAlign: 'right', labelDx: -14, labelDy: 8,
+            // 4: BINARY & REVERSE (Bottom Left)
+            { id: 4, baseX: 0.20, baseY: 0.76, labelAlign: 'right', labelDx: -14, labelDy: 6,
               ampX: 16, ampY: 13, freqX: 0.0010, freqY: 0.0013, phaseX: 4.2, phaseY: 0.4 },
-            // 6: RECONNAISSANCE (Mid Left)
-            { id: 6, baseX: 0.15, baseY: 0.50, labelAlign: 'right', labelDx: -14, labelDy: 0,
-              ampX: 13, ampY: 17, freqX: 0.0009, freqY: 0.0007, phaseX: 5.1, phaseY: 2.2 },
-            // 7: AI & DEFENSE (Top Left)
-            { id: 7, baseX: 0.27, baseY: 0.20, labelAlign: 'right', labelDx: -14, labelDy: -4,
+            // 5: PENGINTAIAN & OSINT (Top Left)
+            { id: 5, baseX: 0.22, baseY: 0.24, labelAlign: 'right', labelDx: -14, labelDy: -4,
               ampX: 15, ampY: 12, freqX: 0.0013, freqY: 0.0010, phaseX: 1.0, phaseY: 4.5 },
-            // 8: START HERE (Center Beacon)
-            { id: 8, baseX: 0.50, baseY: 0.27, labelAlign: 'center', labelDx: 0, labelDy: 14,
+            // 6: MULAI DI SINI (Center Beacon)
+            { id: 6, baseX: 0.50, baseY: 0.27, labelAlign: 'center', labelDx: 0, labelDy: 14,
               ampX: 10, ampY: 8, freqX: 0.0008, freqY: 0.0009, phaseX: 2.0, phaseY: 1.5, isBeacon: true }
         ];
 
-        // Edges connecting the constellation network cleanly without cluttered criss-crossing
+        // Edges connecting the 6-node constellation cleanly
         var edges = [
-            // Perimeter ring
             { from: 0, to: 1, type: 'outer' },
             { from: 1, to: 2, type: 'outer' },
             { from: 2, to: 3, type: 'outer' },
             { from: 3, to: 4, type: 'outer' },
             { from: 4, to: 5, type: 'outer' },
-            { from: 5, to: 6, type: 'outer' },
-            { from: 6, to: 7, type: 'outer' },
-            { from: 7, to: 0, type: 'outer' },
-
-            // Clean rays from START HERE (8) to upper constellation
-            { from: 8, to: 0, type: 'beacon' },
-            { from: 8, to: 1, type: 'beacon' },
-            { from: 8, to: 7, type: 'beacon' },
-            { from: 8, to: 2, type: 'beacon' },
-            { from: 8, to: 6, type: 'beacon' }
+            { from: 5, to: 0, type: 'outer' },
+            { from: 6, to: 0, type: 'beacon' },
+            { from: 6, to: 1, type: 'beacon' },
+            { from: 6, to: 5, type: 'beacon' },
+            { from: 6, to: 2, type: 'beacon' },
+            { from: 6, to: 4, type: 'beacon' }
         ];
 
         // Travelling Photons / Energy pulses along the wires
         var photons = [
             {
-                fromNode: 8,
+                fromNode: 6,
                 toNode: 1,
                 progress: 0.15,
                 speed: 0.0048,
@@ -632,8 +558,8 @@
                 history: []
             },
             {
-                fromNode: 6,
-                toNode: 7,
+                fromNode: 4,
+                toNode: 5,
                 progress: 0.40,
                 speed: 0.0044,
                 color: '#f59e0b',
@@ -642,8 +568,8 @@
                 history: []
             },
             {
-                fromNode: 3,
-                toNode: 4,
+                fromNode: 2,
+                toNode: 3,
                 progress: 0.85,
                 speed: 0.0036,
                 color: '#60a5fa',
@@ -652,8 +578,8 @@
                 history: []
             },
             {
-                fromNode: 8,
-                toNode: 6,
+                fromNode: 6,
+                toNode: 5,
                 progress: 0.20,
                 speed: 0.0042,
                 color: '#fb923c',
