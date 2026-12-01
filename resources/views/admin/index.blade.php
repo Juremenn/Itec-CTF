@@ -142,7 +142,7 @@
                     <button type="submit" class="btn-orange" style="flex: 1; justify-content: center; font-size: 0.8rem; padding: 0.5rem;">
                         Publikasikan Pengumuman
                     </button>
-                    <button type="button" onclick="document.querySelector('input[name=broadcast_message]').value=''; document.forms[2].submit();" class="btn-subtle" style="font-size: 0.8rem; padding: 0.5rem;">
+                    <button type="button" onclick="this.form.querySelector('input[name=broadcast_message]').value=''; this.form.submit();" class="btn-subtle" style="font-size: 0.8rem; padding: 0.5rem;">
                         Hapus
                     </button>
                 </div>

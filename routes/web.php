@@ -66,6 +66,8 @@ Route::middleware(['auth'])->group(function () {
     Route::middleware(['ensure.competition.active'])->group(function () {
         Route::match(['get', 'post'], '/lab/sqli-login', [LabController::class, 'sqliLogin'])->name('lab.sqli_login');
         Route::get('/lab/sqli-search', [LabController::class, 'sqliSearch'])->name('lab.sqli_search');
+        Route::match(['get', 'post'], '/lab/cmd-ping', [LabController::class, 'cmdPing'])->name('lab.cmd_ping');
+        Route::match(['get', 'post'], '/lab/jwt-portal', [LabController::class, 'jwtPortal'])->name('lab.jwt_portal');
         Route::get('/lab/idor', [LabController::class, 'idor'])->name('lab.idor');
         Route::get('/lab/xss', [LabController::class, 'xss'])->name('lab.xss');
         Route::get('/itec/secret-debug-panel', [LabController::class, 'hiddenDebugConsole'])->name('lab.hidden_console');

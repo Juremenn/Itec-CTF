@@ -106,6 +106,18 @@
             </div>
             @endif
 
+            @if($challenge->solution && ($activeMode === 'training' || $isSolved || (Auth::check() && Auth::user()->isAdmin())))
+            <div style="background: var(--surface-card); border: 1px solid var(--border-hairline); border-radius: 10px; padding: 1.5rem;">
+                <details style="background: var(--surface-secondary); border: 1px solid var(--border-hairline); border-radius: 8px; padding: 0.85rem 1rem;">
+                    <summary style="font-size: 0.9rem; font-weight: 700; color: var(--accent-orange); cursor: pointer; user-select: none; display: flex; align-items: center; gap: 0.5rem;">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 22 4"></polyline><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg>
+                        <span>Solusi &amp; Langkah Penyelesaian (Writeup)</span>
+                    </summary>
+                    <div style="margin-top: 0.85rem; font-size: 0.85rem; color: var(--text-secondary); line-height: 1.65; border-top: 1px solid var(--border-hairline); padding-top: 0.85rem; white-space: pre-line;">{!! nl2br(e($challenge->solution)) !!}</div>
+                </details>
+            </div>
+            @endif
+
             <!-- Interactive Laboratory Target Information -->
             <div style="background: var(--surface-card); border: 1px solid var(--border-hairline); border-radius: 10px; padding: 1.5rem;">
                 <h3 style="font-size: 1.05rem; font-weight: 700; color: var(--text-primary); margin: 0 0 0.85rem 0;">
@@ -154,6 +166,48 @@
                     @else
                         <a href="{{ route('lab.xss') }}" target="_blank" class="btn-subtle" style="width: 100%; justify-content: center; box-sizing: border-box;">
                             Buka Endpoint Target: /lab/xss {{ $isSubmissionLocked ? '(Pratinjau Admin)' : '' }} &nearr;
+                        </a>
+                    @endif
+                @elseif($challenge->slug === 'sqli-union-catalog')
+                    <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 1rem; line-height: 1.5;">
+                        Target interaktif: Pencarian Katalog Produk. Parameter pencarian digabungkan ke query SQL SELECT tanpa prepared statement.
+                    </p>
+                    @if($isSubmissionLocked && !$isAdmin)
+                        <button type="button" disabled class="btn-subtle" style="width: 100%; justify-content: center; box-sizing: border-box; opacity: 0.6; cursor: not-allowed; border-color: var(--border-hairline); color: var(--text-muted); background: var(--surface-secondary); display: flex; align-items: center; gap: 0.4rem;">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                            Target Lab Dikunci
+                        </button>
+                    @else
+                        <a href="{{ route('lab.sqli_search') }}" target="_blank" class="btn-subtle" style="width: 100%; justify-content: center; box-sizing: border-box;">
+                            Buka Endpoint Target: /lab/sqli-search {{ $isSubmissionLocked ? '(Pratinjau Admin)' : '' }} &nearr;
+                        </a>
+                    @endif
+                @elseif($challenge->slug === 'command-injection-ping')
+                    <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 1rem; line-height: 1.5;">
+                        Target interaktif: Utilitas Diagnostik Ping. Input host diteruskan ke shell tanpa sanitasi pemisah perintah.
+                    </p>
+                    @if($isSubmissionLocked && !$isAdmin)
+                        <button type="button" disabled class="btn-subtle" style="width: 100%; justify-content: center; box-sizing: border-box; opacity: 0.6; cursor: not-allowed; border-color: var(--border-hairline); color: var(--text-muted); background: var(--surface-secondary); display: flex; align-items: center; gap: 0.4rem;">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                            Target Lab Dikunci
+                        </button>
+                    @else
+                        <a href="{{ route('lab.cmd_ping') }}" target="_blank" class="btn-subtle" style="width: 100%; justify-content: center; box-sizing: border-box;">
+                            Buka Endpoint Target: /lab/cmd-ping {{ $isSubmissionLocked ? '(Pratinjau Admin)' : '' }} &nearr;
+                        </a>
+                    @endif
+                @elseif($challenge->slug === 'jwt-role-tampering')
+                    <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 1rem; line-height: 1.5;">
+                        Target interaktif: Portal Mitra API berbasis JWT. Manipulasi klaim role menjadi admin untuk membuka akses flag.
+                    </p>
+                    @if($isSubmissionLocked && !$isAdmin)
+                        <button type="button" disabled class="btn-subtle" style="width: 100%; justify-content: center; box-sizing: border-box; opacity: 0.6; cursor: not-allowed; border-color: var(--border-hairline); color: var(--text-muted); background: var(--surface-secondary); display: flex; align-items: center; gap: 0.4rem;">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                            Target Lab Dikunci
+                        </button>
+                    @else
+                        <a href="{{ route('lab.jwt_portal') }}" target="_blank" class="btn-subtle" style="width: 100%; justify-content: center; box-sizing: border-box;">
+                            Buka Endpoint Target: /lab/jwt-portal {{ $isSubmissionLocked ? '(Pratinjau Admin)' : '' }} &nearr;
                         </a>
                     @endif
                 @elseif($challenge->slug === 'info-disclosure-recon')

@@ -20,6 +20,7 @@ class Challenge extends Model
         'flag',
         'description',
         'hint',
+        'solution',
         'remediation',
         'mode_target',
         'is_active',
