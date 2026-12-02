@@ -124,7 +124,36 @@
                     Akses Endpoint Target
                 </h3>
 
-                @php $isAdmin = Auth::check() && Auth::user()->isAdmin(); @endphp
+                @php
+                    $isAdmin = Auth::check() && Auth::user()->isAdmin();
+                    $cryptoArtifacts = [
+                        'crypto-vigenere-archive' => [
+                            'file' => 'crypto_sandi_kuno.zip',
+                            'contents' => 'pesan.txt',
+                            'summary' => 'Arsip berisi pesan terenkripsi Vigenere (pesan.txt). Unduh dan ekstrak untuk menganalisis ciphertext.',
+                        ],
+                        'crypto-repeating-xor' => [
+                            'file' => 'crypto_xor_berulang.zip',
+                            'contents' => 'enc.py, output.txt',
+                            'summary' => 'Arsip berisi skrip enkripsi XOR 4-byte (enc.py) dan ciphertext heksadesimal (output.txt).',
+                        ],
+                        'crypto-rsa-fermat' => [
+                            'file' => 'crypto_rsa_prima_dekat.zip',
+                            'contents' => 'chall.py, output.txt',
+                            'summary' => 'Arsip berisi generator kunci RSA 1024-bit (chall.py) serta nilai n, e, dan c (output.txt).',
+                        ],
+                        'crypto-rsa-hastad' => [
+                            'file' => 'crypto_rsa_siaran.zip',
+                            'contents' => 'chall.py, output.txt',
+                            'summary' => 'Arsip berisi skrip enkripsi siaran RSA e=3 (chall.py) dan tiga pasangan modulus-ciphertext (output.txt).',
+                        ],
+                        'crypto-aes-ctr-nonce' => [
+                            'file' => 'crypto_aes_ctr_nonce.zip',
+                            'contents' => 'chall.py, output.txt',
+                            'summary' => 'Arsip berisi skrip enkripsi AES-CTR (chall.py) dengan plaintext log pertama serta dua ciphertext (output.txt).',
+                        ],
+                    ];
+                @endphp
 
                 @if($challenge->slug === 'sqli-login-bypass')
                     <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 1rem; line-height: 1.5;">
@@ -244,6 +273,36 @@
 chmod +x warm
 ./warm</pre>
                     </div>
+                @elseif(isset($cryptoArtifacts[$challenge->slug]))
+                    @php $artifact = $cryptoArtifacts[$challenge->slug]; @endphp
+                    <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 1rem; line-height: 1.5;">
+                        {{ $artifact['summary'] }}
+                    </p>
+
+                    @if($isSubmissionLocked && !$isAdmin)
+                        <button type="button" disabled class="btn-subtle" style="width: 100%; min-height: 44px; justify-content: center; box-sizing: border-box; opacity: 0.6; cursor: not-allowed; border-color: var(--border-hairline); color: var(--text-muted); background: var(--surface-secondary); display: flex; align-items: center; gap: 0.4rem;">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                            Artefak Tantangan Dikunci
+                        </button>
+                    @else
+                        <div style="display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 1.25rem;">
+                            <a href="{{ route('files.download', $artifact['file']) }}" class="btn-orange" style="min-height: 44px; padding: 0.6rem 1.25rem; text-decoration: none; display: inline-flex; align-items: center; gap: 0.5rem;">
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                                Unduh Arsip {{ $artifact['file'] }} {{ $isSubmissionLocked ? '(Pratinjau Admin)' : '' }}
+                            </a>
+                            <span style="font-size: 0.8rem; color: var(--text-muted); font-family: 'JetBrains Mono', monospace;">
+                                Isi: {{ $artifact['contents'] }}
+                            </span>
+                        </div>
+
+                        <div style="background: var(--surface-secondary); border: 1px solid var(--border-hairline); border-radius: 6px; padding: 0.85rem 1rem;">
+                            <div style="font-size: 0.75rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; margin-bottom: 0.4rem;">
+                                Perintah Terminal (Unduh &amp; Ekstrak)
+                            </div>
+                            <pre style="margin: 0; color: #4ade80; font-family: 'Consolas', 'Courier New', monospace; font-size: 0.8rem; background: var(--bg-base); padding: 0.6rem 0.85rem; border-radius: 4px; line-height: 1.6; overflow-x: auto;">wget {{ url('/files/' . $artifact['file']) }}
+unzip {{ $artifact['file'] }}</pre>
+                        </div>
+                    @endif
                 @else
                     <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 0.5rem; line-height: 1.5;">
                         Artefak analisis kriptografi atau pengintaian statis. Tinjau ringkasan operasional di atas untuk memecahkan sandi.
