@@ -1,69 +1,255 @@
-@extends('layouts.app')
-
-@section('title', 'Lab: IDOR Profile Gateway')
-
-@section('content')
-<div style="max-width: 700px; margin: 0 auto; display: flex; flex-direction: column; gap: 1.5rem;">
-
-    <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border-hairline); padding-bottom: 1rem;">
-        <div>
-            <div style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 0.25rem;">
-                <a href="{{ route('challenges.show', 'idor-profile-leak') }}" style="color: var(--accent-orange); text-decoration: none;">&larr; Kembali ke Detail Tantangan</a>
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Direktori Profil Karyawan, Portal Internal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { box-sizing: border-box; }
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            background: #f6f7f9;
+            color: #111827;
+            line-height: 1.5;
+        }
+        .wrap {
+            max-width: 720px;
+            margin: 3rem auto;
+            padding: 0 1.25rem;
+        }
+        .card {
+            background: #ffffff;
+            border: 1px solid #e5e7eb;
+            border-radius: 10px;
+            padding: 1.75rem;
+        }
+        .header-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            padding-bottom: 1.25rem;
+            margin-bottom: 1.5rem;
+            border-bottom: 1px solid #f1f5f9;
+        }
+        .title {
+            margin: 0 0 0.3rem 0;
+            font-size: 1.35rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            color: #111827;
+        }
+        .subtitle {
+            margin: 0;
+            font-size: 0.875rem;
+            color: #4b5563;
+        }
+        .query-pill {
+            font-family: 'JetBrains Mono', ui-monospace, monospace;
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: #334155;
+            background: #f1f5f9;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            padding: 0.35rem 0.65rem;
+            white-space: nowrap;
+        }
+        .profile-head {
+            display: flex;
+            align-items: center;
+            gap: 1.15rem;
+            margin-bottom: 1.25rem;
+        }
+        .avatar {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background: #0f172a;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.35rem;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+        .username {
+            margin: 0 0 0.3rem 0;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #111827;
+        }
+        .role-tag {
+            display: inline-block;
+            font-size: 0.72rem;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            padding: 0.2rem 0.55rem;
+            border-radius: 4px;
+            background: #f1f5f9;
+            color: #334155;
+            border: 1px solid #e2e8f0;
+        }
+        .role-tag--admin {
+            background: #fff7ed;
+            color: #9a3412;
+            border-color: #fed7aa;
+        }
+        .bio-box {
+            background: #f8fafc;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            padding: 1rem 1.15rem;
+            font-size: 0.9rem;
+            color: #374151;
+            margin-bottom: 1.25rem;
+        }
+        .bio-label {
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: #6b7280;
+            margin-bottom: 0.35rem;
+        }
+        .secret-box {
+            background: #ecfdf5;
+            border: 1px solid #a7f3d0;
+            border-radius: 8px;
+            padding: 1.15rem 1.25rem;
+        }
+        .secret-label {
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: #065f46;
+            margin-bottom: 0.45rem;
+        }
+        .secret-code {
+            display: inline-block;
+            font-family: 'JetBrains Mono', ui-monospace, monospace;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: #064e3b;
+            background: #ffffff;
+            border: 1px solid #6ee7b7;
+            border-radius: 6px;
+            padding: 0.45rem 0.75rem;
+            word-break: break-all;
+        }
+        .empty-state {
+            text-align: center;
+            padding: 2.25rem 1rem;
+            color: #4b5563;
+            background: #f8fafc;
+            border: 1px dashed #d1d5db;
+            border-radius: 8px;
+            font-size: 0.9rem;
+        }
+        .empty-state code {
+            font-family: 'JetBrains Mono', ui-monospace, monospace;
+            color: #111827;
+            background: #e5e7eb;
+            padding: 0.1rem 0.4rem;
+            border-radius: 4px;
+        }
+        .nav-hint {
+            margin-top: 1.25rem;
+            padding-top: 1rem;
+            border-top: 1px solid #f1f5f9;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            font-size: 0.8rem;
+            color: #6b7280;
+        }
+        .nav-links {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+        .nav-link {
+            display: inline-flex;
+            align-items: center;
+            min-height: 36px;
+            padding: 0 0.75rem;
+            border-radius: 6px;
+            border: 1px solid #d1d5db;
+            background: #ffffff;
+            color: #111827;
+            text-decoration: none;
+            font-size: 0.8rem;
+            font-weight: 500;
+            cursor: pointer;
+        }
+        .nav-link:hover {
+            background: #f3f4f6;
+        }
+        .nav-link:focus-visible {
+            outline: 2px solid #0f172a;
+            outline-offset: 2px;
+        }
+    </style>
+</head>
+<body>
+    <main class="wrap">
+        <div class="card">
+            <div class="header-row">
+                <div>
+                    <h1 class="title">Direktori Profil Internal</h1>
+                    <p class="subtitle">Layanan informasi akun pengguna berdasarkan nomor ID profil.</p>
+                </div>
+                <span class="query-pill">?id={{ $id }}</span>
             </div>
-            <h1 style="font-size: 1.5rem; font-weight: 800; color: var(--text-primary); margin: 0;">
-                Target: Gateway Profil Pengguna Internal
-            </h1>
-        </div>
-    </div>
 
-    <!-- Parameter Indicator -->
-    <div style="background: var(--surface-card); border: 1px solid var(--border-hairline); border-radius: 8px; padding: 0.85rem 1.25rem; display: flex; justify-content: space-between; align-items: center;">
-        <div style="font-size: 0.85rem; color: var(--text-secondary);">
-            Parameter Query URL: <code style="color: var(--accent-orange); background: var(--bg-base); padding: 0.15rem 0.45rem; border-radius: 4px; border: 1px solid var(--border-input);">?id={{ $id }}</code>
-        </div>
-        <div style="font-size: 0.75rem; color: var(--text-muted);">
-            Ubah nilai <code style="color: var(--text-secondary);">?id=</code> pada URL peramban untuk menguji IDOR
-        </div>
-    </div>
+            @if($profile)
+                <div class="profile-head">
+                    <div class="avatar" aria-hidden="true">{{ strtoupper(substr($profile->username, 0, 1)) }}</div>
+                    <div>
+                        <h2 class="username">{{ $profile->username }}</h2>
+                        <span class="role-tag {{ $profile->role === 'admin' ? 'role-tag--admin' : '' }}">
+                            Peran: {{ $profile->role }}
+                        </span>
+                    </div>
+                </div>
 
-    <!-- Profile Card -->
-    <div style="background: var(--surface-card); border: 1px solid var(--border-hairline); border-radius: 10px; padding: 2rem;">
-        @if($profile)
-        <div style="display: flex; align-items: center; gap: 1.25rem; margin-bottom: 1.5rem;">
-            <div style="width: 56px; height: 56px; border-radius: 50%; background: var(--surface-secondary); border: 1px solid var(--border-hairline); display: flex; align-items: center; justify-content: center; font-size: 1.5rem; color: var(--accent-orange); font-weight: 700;">
-                {{ strtoupper(substr($profile->username, 0, 1)) }}
+                <div class="bio-box">
+                    <div class="bio-label">Biografi</div>
+                    <div>{{ $profile->bio ?? 'Tidak ada data biografi yang terdaftar.' }}</div>
+                </div>
+
+                @if(!empty($profile->secret))
+                <div class="secret-box">
+                    <div class="secret-label">Catatan Rahasia Administrator</div>
+                    <code class="secret-code">{{ $profile->secret }}</code>
+                </div>
+                @endif
+            @else
+                <div class="empty-state">
+                    Profil pengguna dengan ID <code>{{ $id }}</code> tidak ditemukan di direktori.
+                </div>
+            @endif
+
+            <div class="nav-hint">
+                <span>Akses cepat direktori publik:</span>
+                <div class="nav-links">
+                    <a class="nav-link" href="{{ route('lab.idor', ['id' => 1]) }}">Profil #1</a>
+                    <a class="nav-link" href="{{ route('lab.idor', ['id' => 2]) }}">Profil #2</a>
+                    <a class="nav-link" href="{{ route('lab.idor', ['id' => 3]) }}">Profil #3</a>
+                </div>
             </div>
-            <div>
-                <h3 style="font-size: 1.3rem; font-weight: 700; color: var(--text-primary); margin: 0 0 0.25rem 0;">
-                    {{ $profile->username }}
-                </h3>
-                <span style="font-size: 0.75rem; font-weight: 600; padding: 0.15rem 0.55rem; border-radius: 4px; {{ $profile->role === 'admin' ? 'background: rgba(249, 115, 22, 0.2); color: #f97316; border: 1px solid rgba(249, 115, 22, 0.4);' : 'background: var(--surface-secondary); color: var(--text-muted);' }}; text-transform: uppercase;">
-                    Peran: {{ $profile->role }}
-                </span>
-            </div>
         </div>
-
-        <div style="margin-bottom: 1.5rem; color: var(--text-secondary); font-size: 0.9rem; line-height: 1.5;">
-            {{ $profile->bio ?? 'Tidak ada data biografi yang terdaftar.' }}
-        </div>
-
-        @if(!empty($profile->secret))
-        <div style="background: rgba(34, 197, 94, 0.12); border: 1px solid rgba(34, 197, 94, 0.3); border-radius: 8px; padding: 1.25rem;">
-            <div style="font-size: 0.8rem; font-weight: 700; color: #4ade80; text-transform: uppercase; margin-bottom: 0.4rem;">
-                Data Rahasia Akun Administrator Bocor:
-            </div>
-            <code style="font-size: 1.15rem; font-weight: 700; color: #4ade80; background: var(--bg-base); padding: 0.4rem 0.8rem; border-radius: 4px; display: inline-block;">
-                {{ $profile->secret }}
-            </code>
-        </div>
-        @endif
-
-        @else
-        <div style="text-align: center; color: var(--text-muted); padding: 2rem 0;">
-            Tidak ditemukan profil pengguna untuk ID: <code>{{ $id }}</code>
-        </div>
-        @endif
-    </div>
-
-</div>
-@endsection
+    </main>
+</body>
+</html>
