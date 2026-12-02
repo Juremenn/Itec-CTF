@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Get Started • ITEC CyberLab')
+@section('title', 'Capture The Flag • ITEC CyberLab')
 
 @push('styles')
 <style>
@@ -347,7 +347,7 @@
 <div class="landing-wrapper">
 
     <!-- Constellation Hero Canvas with Animated Light Pulses -->
-    <section class="constellation-hero" id="constellationHero" aria-label="Gerbang Pembelajaran Keamanan Siber">
+    <section class="constellation-hero" id="constellationHero" aria-label="Arena Capture The Flag ITEC CyberLab">
         
         <!-- Interactive HTML5 Canvas for Animated Undulating Wireframe & Traveling Photons -->
         <canvas id="constellationCanvas" class="constellation-canvas" aria-hidden="true"></canvas>
@@ -374,27 +374,27 @@
 
         <!-- Central Glowing Beacon Marker -->
         <div class="central-beacon" id="centralBeacon">
-            <span class="beacon-text">MULAI DI SINI</span>
+            <span class="beacon-text">ARENA CTF</span>
         </div>
 
         <!-- Hero Headline & Action Cluster -->
         <div class="hero-content-box">
             <h1 class="hero-headline">
-                Keamanan Siber,<br>
-                Dipelajari Lewat Praktik
+                Capture The Flag,<br>
+                Uji Skilmu di Arena
             </h1>
             <p class="hero-subtext">
-                Tanpa perlu pengalaman sebelumnya. Belajar sesuai ritmemu, bersama kelas, atau dalam kompetisi langsung. Gratis selamanya.
+                Pecahkan tantangan Web, Kriptografi, Forensik, Binary, dan OSINT. Temukan flag tersembunyi, kumpulkan poin, dan rebut puncak papan skor.
             </p>
             <div class="hero-actions-cluster">
                 <a href="{{ route('register') }}" class="btn-pill-orange">
-                    Mulai Belajar Sekarang
+                    Mulai Bermain CTF
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
                         <polyline points="9 18 15 12 9 6"></polyline>
                     </svg>
                 </a>
                 <a href="{{ route('login') }}" class="btn-pill-slate">
-                    Masuk ke Platform
+                    Masuk ke Arena
                 </a>
                 <a href="{{ route('scoreboard') }}" class="btn-hero-ghost">
                     Papan Skor Live
@@ -408,26 +408,26 @@
         <div class="telemetry-deck">
             <div class="telemetry-card">
                 <span class="telemetry-number">{{ $totalChallenges }}</span>
-                <span class="telemetry-label">Tantangan Aktif Terverifikasi</span>
+                <span class="telemetry-label">Tantangan CTF Aktif</span>
             </div>
             <div class="telemetry-card">
                 <span class="telemetry-number">{{ count($categories) }}</span>
-                <span class="telemetry-label">Domain Kurikulum Praktik</span>
+                <span class="telemetry-label">Kategori Tantangan</span>
             </div>
             <div class="telemetry-card">
                 <span class="telemetry-number">{{ $totalSolves }}</span>
-                <span class="telemetry-label">Solves Berhasil Diselesaikan</span>
+                <span class="telemetry-label">Flag Berhasil Direbut</span>
             </div>
             <div class="telemetry-card">
                 <span class="telemetry-number">{{ $totalUsers }}</span>
-                <span class="telemetry-label">Kadet Terdaftar Aktif</span>
+                <span class="telemetry-label">Pemain Terdaftar</span>
             </div>
         </div>
     </section>
 
     <!-- Pathways & Module Exploration -->
     <section class="pathways-section" id="pathways">
-        <h2 class="section-title">Kurikulum Laboratorium</h2>
+        <h2 class="section-title">Kategori Capture The Flag</h2>
 
         <div class="category-grid">
             @foreach($categories as $key => $cat)
@@ -463,7 +463,7 @@
                     @if($isComingSoon)
                         <span style="color: #64748b; font-weight: 500;">Segera Hadir</span>
                     @else
-                        <span style="color: var(--text-secondary); font-weight: 500;">Buka Modul &rarr;</span>
+                        <span style="color: var(--text-secondary); font-weight: 500;">Lihat Tantangan &rarr;</span>
                     @endif
                 </div>
             @if($isComingSoon)
