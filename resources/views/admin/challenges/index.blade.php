@@ -47,6 +47,7 @@
                         'web' => 'Eksploitasi Web',
                         'crypto' => 'Kriptografi',
                         'recon' => 'Pengintaian',
+                        'general' => 'Keahlian Umum',
                         default => $ch->category
                     };
                 @endphp
@@ -81,10 +82,24 @@
                     </td>
                     <td style="padding: 1rem 1.25rem; text-align: right;">
                         <div style="display: flex; gap: 0.5rem; justify-content: flex-end;">
+                            <a href="{{ route('admin.challenges.show', $ch->id) }}" class="btn-subtle" style="padding: 0.35rem 0.65rem; font-size: 0.75rem;">
+                                Detail
+                            </a>
                             <a href="{{ route('admin.challenges.edit', $ch->id) }}" class="btn-subtle" style="padding: 0.35rem 0.65rem; font-size: 0.75rem;">
                                 Edit
                             </a>
-                            <form method="POST" action="{{ route('admin.challenges.destroy', $ch->id) }}" style="margin: 0;" onsubmit="return confirm('Hapus tantangan {{ $ch->title }}?');">
+                            <form
+                                method="POST"
+                                action="{{ route('admin.challenges.destroy', $ch->id) }}"
+                                style="margin: 0;"
+                                data-confirm-modal
+                                data-confirm-variant="danger"
+                                data-confirm-title="Hapus Tantangan"
+                                data-confirm-subtitle="Manajemen Katalog Tantangan"
+                                data-confirm-message="Hapus tantangan &quot;{{ $ch->title }}&quot; beserta riwayat penyelesaiannya?"
+                                data-confirm-button="Ya, Hapus"
+                                data-confirm-loading="Menghapus..."
+                            >
                                 @csrf
                                 @method('DELETE')
                                 <button type="submit" style="background: rgba(239, 68, 68, 0.15); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.3); padding: 0.35rem 0.65rem; font-size: 0.75rem; border-radius: 6px; cursor: pointer;">
@@ -106,4 +121,6 @@
     </div>
 
 </div>
+
+@include('admin.partials.confirm-modal')
 @endsection

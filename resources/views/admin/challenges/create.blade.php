@@ -50,6 +50,7 @@
                         <option value="web" {{ old('category') === 'web' ? 'selected' : '' }}>Web</option>
                         <option value="crypto" {{ old('category') === 'crypto' ? 'selected' : '' }}>Kripto</option>
                         <option value="recon" {{ old('category') === 'recon' ? 'selected' : '' }}>Pengintaian</option>
+                        <option value="general" {{ old('category') === 'general' ? 'selected' : '' }}>Keahlian Umum</option>
                     </select>
                 </div>
 
@@ -98,7 +99,13 @@
             <!-- Remediation Walkthrough -->
             <div>
                 <label style="display: block; font-size: 0.8rem; font-weight: 600; color: #4ade80; margin-bottom: 0.4rem;">Panduan Remedi & Mitigasi Keamanan</label>
-                <textarea name="remediation" rows="2" placeholder="Penjelasan cara menambal atau mencegah kerentanan terkait..." style="width: 100%; box-sizing: border-box; background: var(--bg-base); border: 1px solid var(--border-input); border-radius: 6px; padding: 0.6rem 0.8rem; color: var(--text-primary); font-size: 0.85rem; outline: none;">{{ old('remediation') }}</textarea>
+                <textarea name="remediation" rows="2" placeholder="Penjelasan cara menambal atau mencegah kerentanan terkait..." style="width: 100%; box-sizing: border-box; background: var(--bg-base); border: 1px solid var(--border-input); border-radius: 6px; padding: 0.6rem 0.8rem; color: var(--text-primary); font-size: 0.85rem;">{{ old('remediation') }}</textarea>
+            </div>
+
+            <!-- Solution / Writeup -->
+            <div>
+                <label style="display: block; font-size: 0.8rem; font-weight: 600; color: var(--accent-orange); margin-bottom: 0.4rem;">Solusi &amp; Langkah Penyelesaian (Writeup)</label>
+                <textarea name="solution" rows="4" placeholder="Langkah penyelesaian berurutan untuk mode latihan dan review instruktur..." style="width: 100%; box-sizing: border-box; background: var(--bg-base); border: 1px solid var(--border-input); border-radius: 6px; padding: 0.6rem 0.8rem; color: var(--text-primary); font-size: 0.85rem;">{{ old('solution') }}</textarea>
             </div>
 
             <!-- Active Status Checkbox -->

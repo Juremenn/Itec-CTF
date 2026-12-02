@@ -39,14 +39,53 @@
                 </span>
                 @endif
             </a>
-            <form method="POST" action="{{ route('admin.sync_database') }}" style="margin: 0;" onsubmit="return confirm('Jalankan migrasi dan seeder tantangan terbaru ke database?');">
+            <form
+                method="POST"
+                action="{{ route('admin.sync_database') }}"
+                style="margin: 0;"
+                data-confirm-modal
+                data-confirm-variant="accent"
+                data-confirm-title="Sinkronkan Migrasi &amp; Seeder"
+                data-confirm-subtitle="Pembaruan Basis Data Tantangan"
+                data-confirm-message="Jalankan migrasi skema dan sinkronkan seluruh tantangan terbaru dari DatabaseSeeder ke basis data?"
+                data-confirm-note="Proses ini menjalankan migrate, DatabaseSeeder, dan optimize:clear. Tantangan kustom yang tidak terdaftar di DatabaseSeeder akan dihapus saat sinkronisasi."
+                data-confirm-button="Jalankan Sinkronisasi"
+                data-confirm-loading="Menyinkronkan..."
+            >
                 @csrf
-                <button type="submit" class="btn-subtle" title="Sinkronkan seeder dan migrasi tantangan terbaru">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"></polyline><polyline points="1 20 1 14 7 14"></polyline><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path></svg>
+                <button type="submit" class="btn-subtle" style="min-height: 44px;" title="Sinkronkan seeder dan migrasi tantangan terbaru">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="23 4 23 10 17 10"></polyline><polyline points="1 20 1 14 7 14"></polyline><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path></svg>
                     Sinkronkan Seeder
                 </button>
             </form>
         </div>
+    </div>
+
+    <!-- Real-time Operational Metrics Strip -->
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 1rem;">
+        <div style="background: var(--surface-card); border: 1px solid var(--border-hairline); border-radius: 10px; padding: 1.15rem 1.25rem;">
+            <div style="font-size: 0.72rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.04em;">Peserta Terdaftar</div>
+            <div style="font-size: 1.65rem; font-weight: 800; color: var(--text-primary); margin-top: 0.35rem;">{{ number_format($totalParticipants) }}</div>
+            <div style="font-size: 0.75rem; color: var(--text-secondary); margin-top: 0.2rem;">Akun non-administrator aktif</div>
+        </div>
+
+        <a href="{{ route('admin.challenges.index') }}" style="text-decoration: none; background: var(--surface-card); border: 1px solid var(--border-hairline); border-radius: 10px; padding: 1.15rem 1.25rem; display: block;">
+            <div style="font-size: 0.72rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.04em;">Katalog Tantangan</div>
+            <div style="font-size: 1.65rem; font-weight: 800; color: var(--accent-orange); margin-top: 0.35rem;">{{ number_format($totalChallenges) }}</div>
+            <div style="font-size: 0.75rem; color: var(--text-secondary); margin-top: 0.2rem;">Kelola soal &amp; kategori</div>
+        </a>
+
+        <div style="background: var(--surface-card); border: 1px solid var(--border-hairline); border-radius: 10px; padding: 1.15rem 1.25rem;">
+            <div style="font-size: 0.72rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.04em;">Total Penyelesaian</div>
+            <div style="font-size: 1.65rem; font-weight: 800; color: #4ade80; margin-top: 0.35rem;">{{ number_format($totalSolves) }}</div>
+            <div style="font-size: 0.75rem; color: var(--text-secondary); margin-top: 0.2rem;">{{ $competitionSolves }} kompetisi, {{ $trainingSolves }} latihan</div>
+        </div>
+
+        <a href="{{ route('admin.challenge_requests.index') }}" style="text-decoration: none; background: var(--surface-card); border: 1px solid var(--border-hairline); border-radius: 10px; padding: 1.15rem 1.25rem; display: block;">
+            <div style="font-size: 0.72rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.04em;">Usulan Menunggu Review</div>
+            <div style="font-size: 1.65rem; font-weight: 800; color: {{ $pendingRequestsCount > 0 ? '#fbbf24' : 'var(--text-primary)' }}; margin-top: 0.35rem;">{{ number_format($pendingRequestsCount) }}</div>
+            <div style="font-size: 0.75rem; color: var(--text-secondary); margin-top: 0.2rem;">{{ $pendingRequestsCount > 0 ? 'Perlu ditinjau instruktur' : 'Semua usulan telah ditinjau' }}</div>
+        </a>
     </div>
 
     <!-- Quick State Control Grid -->
@@ -163,16 +202,30 @@
             </p>
         </div>
 
-        <form method="POST" action="{{ route('admin.reset_scores') }}" style="display: flex; gap: 0.5rem; align-items: center;" onsubmit="return confirm('PERINGATAN: Tindakan ini akan menghapus seluruh rekaman poin dan papan skor secara permanen! Lanjutkan?');">
+        <form
+            method="POST"
+            action="{{ route('admin.reset_scores') }}"
+            style="display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap;"
+            data-confirm-modal
+            data-confirm-variant="danger"
+            data-confirm-title="Reset Papan Skor Permanen"
+            data-confirm-subtitle="Tindakan Tidak Dapat Dibatalkan"
+            data-confirm-message="Seluruh rekaman solve dan poin peserta akan dihapus dari database untuk memulai babak baru."
+            data-confirm-note="Akun peserta dan daftar tantangan tetap aman. Pastikan Anda sudah menyimpan rekap nilai babak sebelumnya."
+            data-confirm-button="Ya, Reset Skor"
+            data-confirm-loading="Mereset skor..."
+        >
             @csrf
+            <label for="confirm_reset_input" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0);">Konfirmasi Reset</label>
             <input 
+                id="confirm_reset_input"
                 type="text" 
                 name="confirm_reset" 
                 placeholder="Ketik RESET" 
                 required 
-                style="background: var(--bg-base); border: 1px solid rgba(239, 68, 68, 0.4); border-radius: 6px; padding: 0.5rem 0.75rem; color: #f87171; font-size: 0.85rem; width: 120px; outline: none;"
+                style="background: var(--bg-base); border: 1px solid rgba(239, 68, 68, 0.4); border-radius: 6px; padding: 0.6rem 0.75rem; min-height: 44px; box-sizing: border-box; color: #f87171; font-size: 0.85rem; width: 130px;"
             >
-            <button type="submit" style="background: #ef4444; color: #fff; font-weight: 600; font-size: 0.85rem; padding: 0.55rem 1rem; border-radius: 6px; border: none; cursor: pointer;">
+            <button type="submit" style="background: #dc2626; color: #fff; font-weight: 600; font-size: 0.85rem; min-height: 44px; padding: 0.55rem 1.05rem; border-radius: 6px; border: none; cursor: pointer;">
                 Reset Skor
             </button>
         </form>
@@ -180,12 +233,26 @@
 
     <!-- Participant Monitoring Table -->
     <div>
-        <h2 style="font-size: 1.2rem; font-weight: 700; color: var(--text-primary); margin-bottom: 1rem;">
-            Daftar Peserta Terdaftar ({{ $totalParticipants }})
-        </h2>
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.85rem; margin-bottom: 1rem;">
+            <h2 style="font-size: 1.2rem; font-weight: 700; color: var(--text-primary); margin: 0;">
+                Daftar Peserta Terdaftar ({{ $totalParticipants }})
+            </h2>
 
-        <div style="background: var(--surface-card); border: 1px solid var(--border-hairline); border-radius: 10px; overflow: hidden;">
-            <table style="width: 100%; border-collapse: collapse; text-align: left; font-size: 0.875rem;">
+            @if($totalParticipants > 0)
+            <div style="display: flex; align-items: center; gap: 0.5rem;">
+                <label for="participantSearchInput" style="font-size: 0.8rem; color: var(--text-secondary);">Cari peserta:</label>
+                <input
+                    id="participantSearchInput"
+                    type="search"
+                    placeholder="Nama, username, atau email..."
+                    style="background: var(--bg-base); border: 1px solid var(--border-input); border-radius: 6px; padding: 0.5rem 0.75rem; min-height: 40px; box-sizing: border-box; color: var(--text-primary); font-size: 0.825rem; width: 240px;"
+                >
+            </div>
+            @endif
+        </div>
+
+        <div class="table-responsive" style="background: var(--surface-card); border: 1px solid var(--border-hairline); border-radius: 10px; overflow-x: auto; -webkit-overflow-scrolling: touch;">
+            <table id="participantsTable" style="width: 100%; min-width: 640px; border-collapse: collapse; text-align: left; font-size: 0.875rem;">
                 <thead>
                     <tr style="background: var(--surface-secondary); border-bottom: 1px solid var(--border-hairline); color: var(--text-muted); font-size: 0.75rem; text-transform: uppercase;">
                         <th style="padding: 1rem 1.25rem;">Peserta</th>
@@ -197,7 +264,7 @@
                 </thead>
                 <tbody>
                     @forelse($participants as $p)
-                    <tr style="border-bottom: 1px solid var(--border-hairline);">
+                    <tr class="participant-row" data-search="{{ strtolower($p->name . ' ' . $p->username . ' ' . $p->email) }}" style="border-bottom: 1px solid var(--border-hairline);">
                         <td style="padding: 0.85rem 1.25rem;">
                             <div style="font-weight: 600; color: var(--text-primary);">{{ $p->name }}</div>
                             <div style="font-size: 0.75rem; color: var(--text-muted);">{{ '@' . $p->username }}</div>
@@ -222,10 +289,39 @@
                         </td>
                     </tr>
                     @endforelse
+                    <tr id="participantSearchEmpty" style="display: none;">
+                        <td colspan="5" style="padding: 2rem; text-align: center; color: var(--text-secondary);">
+                            Tidak ada peserta yang cocok dengan kata kunci pencarian.
+                        </td>
+                    </tr>
                 </tbody>
             </table>
         </div>
     </div>
 
 </div>
+
+@include('admin.partials.confirm-modal')
+
+<script>
+(function () {
+    const input = document.getElementById('participantSearchInput');
+    if (!input) return;
+    const rows = Array.from(document.querySelectorAll('#participantsTable .participant-row'));
+    const emptyRow = document.getElementById('participantSearchEmpty');
+
+    input.addEventListener('input', function () {
+        const query = input.value.trim().toLowerCase();
+        let visible = 0;
+        rows.forEach(function (row) {
+            const match = !query || (row.dataset.search || '').includes(query);
+            row.style.display = match ? '' : 'none';
+            if (match) visible++;
+        });
+        if (emptyRow) {
+            emptyRow.style.display = visible === 0 ? '' : 'none';
+        }
+    });
+})();
+</script>
 @endsection

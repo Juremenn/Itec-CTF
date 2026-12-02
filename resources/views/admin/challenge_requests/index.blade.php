@@ -229,11 +229,21 @@
                         </button>
                     </form>
 
-                    <form action="{{ route('admin.challenge_requests.destroy', $req->id) }}" method="POST" onsubmit="return confirm('Apakah Anda yakin ingin menghapus usulan ini secara permanen?');">
+                    <form
+                        action="{{ route('admin.challenge_requests.destroy', $req->id) }}"
+                        method="POST"
+                        data-confirm-modal
+                        data-confirm-variant="danger"
+                        data-confirm-title="Hapus Usulan Tantangan"
+                        data-confirm-subtitle="Moderasi Permintaan Tantangan"
+                        data-confirm-message="Apakah Anda yakin ingin menghapus usulan &quot;{{ $req->title }}&quot; secara permanen?"
+                        data-confirm-button="Ya, Hapus Usulan"
+                        data-confirm-loading="Menghapus..."
+                    >
                         @csrf
                         @method('DELETE')
                         <button type="submit" class="btn-subtle" style="color: #f87171; border-color: rgba(248, 113, 113, 0.3); padding: 0.35rem 0.65rem; font-size: 0.775rem;" title="Hapus usulan">
-                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
                             <span>Hapus</span>
                         </button>
                     </form>
@@ -251,4 +261,6 @@
     </div>
 
 </div>
+
+@include('admin.partials.confirm-modal')
 @endsection
